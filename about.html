@@ -8,6 +8,9 @@
   <meta property="og:type" content="profile">
   <meta name="theme-color" content="#005541">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/language.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link href="assets/css/language.css" rel="stylesheet">
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -203,6 +206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-light-primary" aria-label="Open navigation menu">
         <span class="material-symbols-outlined" aria-hidden="true">menu</span>
       </button>
+      <button id="language-toggle" type="button" lang="ur" class="inline-flex items-center justify-center min-w-12 h-10 px-gutter-sm rounded-md border border-light-outline-variant text-light-primary font-label text-label-lg" aria-label="اردو میں دیکھیں">اردو</button>
     </div>
     <nav id="mobile-menu" aria-label="Mobile navigation" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface">
       <div class="max-w-7xl mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
@@ -426,16 +430,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (menuButton && mobileMenu) {
         menuButton.addEventListener('click', () => {
           const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+          const isUrdu = document.documentElement.lang === 'ur';
           menuButton.setAttribute('aria-expanded', String(!isOpen));
-          menuButton.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+          menuButton.setAttribute('aria-label', isUrdu
+            ? (isOpen ? 'مینو کھولیں' : 'مینو بند کریں')
+            : (isOpen ? 'Open navigation menu' : 'Close navigation menu'));
           mobileMenu.hidden = isOpen;
           menuButton.querySelector('.material-symbols-outlined').textContent = isOpen ? 'menu' : 'close';
         });
 
         mobileMenu.querySelectorAll('a').forEach((link) => {
           link.addEventListener('click', () => {
+            const isUrdu = document.documentElement.lang === 'ur';
             menuButton.setAttribute('aria-expanded', 'false');
-            menuButton.setAttribute('aria-label', 'Open navigation menu');
+            menuButton.setAttribute('aria-label', isUrdu ? 'مینو کھولیں' : 'Open navigation menu');
             menuButton.querySelector('.material-symbols-outlined').textContent = 'menu';
             mobileMenu.hidden = true;
           });

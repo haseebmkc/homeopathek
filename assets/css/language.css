@@ -1,0 +1,14 @@
+html[lang="ur"] body,
+html[lang="ur"] body :not(.material-symbols-outlined):not(svg) {
+  font-family: "Noto Nastaliq Urdu", serif !important;
+}
+
+html[lang="ur"] body {
+  line-height: 2.1;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3 {
+  line-height: 1.8;
+}
